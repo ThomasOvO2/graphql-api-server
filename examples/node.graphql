@@ -1,0 +1,80 @@
+query GetNode($nodeId: ID) {
+  node(nodeId: $nodeId) {
+    _id
+    name
+    description
+    createdAt
+    updatedAt
+    root
+    global
+    compositeId
+    colour
+    priority
+    parentIds
+    parents {
+      _id
+      name
+      compositeId
+      parents {
+        _id
+        name
+      }
+    }
+    triggerId
+    trigger {
+      _id
+      name
+      createdAt
+      updatedAt
+      description
+      functionString
+      resourceTemplateId
+      resourceTemplate {
+        ...Template
+      }
+    }
+    responseIds
+    responses {
+      _id
+      name
+      description
+      createdAt
+      updatedAt
+      platforms {
+        integrationId
+        build
+        localeGroups {
+          localeGroupId
+          variations {
+            name
+            responses
+          }
+        }
+      }
+    }
+    actionIds
+    actions {
+      _id
+      name
+      description
+      createdAt
+      updatedAt
+      functionString
+      resourceTemplateId
+      resourceTemplate {
+        ...Template
+      }
+    }
+  }
+}
+fragment Template on ResourceTemplate {
+  _id
+  name
+  description
+  createdAt
+  updatedAt
+  integrationId
+  key
+  schema
+  functionString
+}

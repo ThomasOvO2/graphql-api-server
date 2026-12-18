@@ -1,0 +1,28 @@
+{
+  "name": "graphql-api-server",
+  "version": "1.0.0",
+  "dependencies": {
+    "@apollo/server": "^6.0.0",
+    "@graphile/depth-limit": "^0.4.0",
+    "graphql": "^17.1.0",
+    "graphql-type-json": "^0.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/src/index.js",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "check": "prettier --check src tests examples package.json tsconfig.json README.md README.zh-CN.md && npm test",
+    "demo": "node --env-file-if-exists=.env examples/demo.mjs"
+  }
+}
