@@ -18,16 +18,25 @@ npm start
 
 如果 PowerShell 提示无法加载 `npm.ps1`，把命令里的 `npm` 换成 `npm.cmd` 即可。比如已经安装依赖并编译过，直接运行 `npm.cmd start` 就能启动服务。
 
+## Bearer Token（接口测试令牌）
+
+下面是本地测试用的 **API 令牌**，对应 [`.env.example`](.env.example) 中的 `API_TOKEN`。
+
+```text
+aea0400bee17b6bfd8ca83840bbb28dc1e0a
+```
+
+如果客户端有专门的 **Bearer Token** 输入框，只需粘贴上面的令牌。手动填写 HTTP 请求头时，需要在令牌前加上 `Bearer` 和一个空格。
+
+```http
+Authorization: Bearer aea0400bee17b6bfd8ca83840bbb28dc1e0a
+```
+
+在 Apollo Sandbox 的 **Headers** 里点击 **New Header**，键名填 `Authorization`，值填上面冒号后从 `Bearer` 开始的全部内容。如果改过 `API_TOKEN`，请使用你配置的令牌。漏填或填错令牌时，接口会返回 HTTP 401，错误码为 `UNAUTHENTICATED`。
+
 ## 从邮箱节点开始查
 
 保持服务运行，另开一个终端，在项目根目录执行 `npm run demo`。[示例查询](examples/node.graphql)从 **User's Email** 出发，往上两级可以看到用户先收到欢迎消息，然后选择报名研讨会。返回结果里还能看到识别邮箱的触发器和发送邮件的动作。接口只读取配置，查询时不会真的发邮件，也不会执行模板里的代码。
-
-如果想在浏览器里自己选字段，可以打开上面的本地地址，进入 Apollo Sandbox。在 **Headers** 里点 **New Header**，按下面两项填写。
-
-- 键名填 `Authorization`
-- 值填 `Bearer aea0400bee17b6bfd8ca83840bbb28dc1e0a`
-
-这个令牌来自 `.env.example`，仅供本地测试。如果改过 `API_TOKEN`，记得替换 `Bearer` 后面的值，保留中间的空格。漏填或填错令牌时，接口会返回 HTTP 401，错误码为 `UNAUTHENTICATED`。
 
 在 **Operation** 里运行下面这条查询，就能看到邮箱节点和它直接关联的对象。
 

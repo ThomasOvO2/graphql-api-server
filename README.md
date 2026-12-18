@@ -16,17 +16,27 @@ npm start
 
 The server listens on [http://127.0.0.1:4000/](http://127.0.0.1:4000/). For development, `npm run dev` watches the TypeScript files and restarts the server when you edit them. If PowerShell blocks `npm.ps1`, use `npm.cmd` in place of `npm`.
 
-## Try the email node
+## Bearer token
 
-With the server running, open another terminal and run `npm run demo`. The [demo query](examples/node.graphql) starts at **User's Email** and follows two levels of parents. It also shows which trigger recognizes the email and which action handles it. The API only reads the configuration, so running the query won't send an email or execute any stored code.
+**API token for local testing** (the `API_TOKEN` value in [`.env.example`](.env.example))
 
-To try a shorter query in Apollo Sandbox, open the local URL and add this header under **Headers**. Put `Authorization` in the key field and everything after the colon in the value field.
+```text
+aea0400bee17b6bfd8ca83840bbb28dc1e0a
+```
+
+If your client has a **Bearer Token** field, paste just the token above. For a manual HTTP header, include the `Bearer` prefix and a space.
 
 ```http
 Authorization: Bearer aea0400bee17b6bfd8ca83840bbb28dc1e0a
 ```
 
-The token above matches `.env.example` and is for local testing only. If you change `API_TOKEN`, use the new value after `Bearer`. Missing or incorrect credentials return HTTP 401 with the code `UNAUTHENTICATED`.
+In Apollo Sandbox, open **Headers** and enter `Authorization` as the key. Copy everything after the colon into the value field. If you changed `API_TOKEN`, use your own token. Missing or incorrect credentials return HTTP 401 with the code `UNAUTHENTICATED`.
+
+## Try the email node
+
+With the server running, open another terminal and run `npm run demo`. The [demo query](examples/node.graphql) starts at **User's Email** and follows two levels of parents. It also shows which trigger recognizes the email and which action handles it. The API only reads the configuration, so running the query won't send an email or execute any stored code.
+
+For a shorter example, run this query in Apollo Sandbox.
 
 ```graphql
 query {
